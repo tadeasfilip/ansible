@@ -1,0 +1,15 @@
+---
+
+- hosts: all
+  become: true
+  tasks:
+    - name: Create user 
+      ansible.builtin.user:
+        name: ansible
+        create_home: yes
+        groups: wheel
+    - name: Set authorized key taken from file
+      ansible.posix.authorized_key:
+        user: ansible
+        state: present
+        key: "{{ lookup('file', 'ansible.pub') }}"

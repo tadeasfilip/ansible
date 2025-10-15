@@ -1,0 +1,6 @@
+---
+
+
+
+- hosts: all
+  roles: moje_role

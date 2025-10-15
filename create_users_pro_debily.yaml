@@ -1,0 +1,36 @@
+- hosts: servers
+  become: true
+  vars_prompt:
+    - name: "jmeno"
+      prompt: "Jmeno uzivatele"
+      private: false
+    - name: "shell"
+      prompt: "Default shell"
+      default: "/bin/bash"
+      private: false
+    - name: "uid"
+      prompt: "uid"
+      private: false
+    - name: "heslo"
+      prompt: "nastav heslo"
+      private: yes
+      encrypt: "sha512_crypt"
+      confirm: yes
+      salt_size: 7
+  vars:
+    podminka_vytvoreni: "{{ uid }}"
+
+  tasks:
+    - name: Create user
+      ansible.builtin.user:
+        name: "{{ jmeno }}"
+        create_home: yes
+        shell: "{{ shell }}"
+        uid: "{{ uid }}"
+        password: "{{ heslo }}"
+      register: create_user
+      when: podminka_vytvoreni | int > 3000
+        
+    - name: Zobraz uzivatele
+      ansible.builtin.debug:
+        msg: "{{ create_user }}"

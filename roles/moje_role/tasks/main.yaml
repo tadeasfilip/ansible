@@ -1,0 +1,11 @@
+---
+
+
+    - name: Create user
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        create_home: yes
+        shell: "{{ item.shell }}"
+        uid: "{{ item.uid }}"
+        comment: "{{ item.comment }}"
+      with_items: "{{ uzivatele }}"

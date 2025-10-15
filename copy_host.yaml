@@ -1,0 +1,24 @@
+---
+
+
+- hosts: dbservers
+  become: true
+  tasks:
+    - name: Copy sudoers
+      ansible.builtin.copy:
+        src: "{{ host_file }}"
+        dest: "{{ host_file }}"
+        owner: "{{ pwr_usr }}"
+        group: "{{ pwr_usr }}"
+        mode: "0644"
+- hosts: fileservers
+  become: true
+  tasks:
+    - name: Copy sudoers
+      ansible.builtin.copy:
+        src: "{{ host_file }}"
+        dest: "{{ host_file }}"
+        owner: "{{ pwr_usr }}"
+        group: "{{ pwr_usr }}"
+        mode: "0644"
+

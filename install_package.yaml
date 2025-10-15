@@ -1,0 +1,21 @@
+---
+
+- hosts: all
+  become: true
+  vars:
+    os_system: "{{ ansible_distribution_file_variety }}"
+    os_distribution_ver: "{{ ansible_distribution_major_version }}"
+
+  tasks:
+    - name: Install httpd
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+      when:
+        - os_system == "RedHat"
+        - os_distribution_ver | int > 8
+    - name: Install apache2
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+      when: os_system == "Debian"

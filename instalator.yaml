@@ -1,0 +1,11 @@
+---
+
+- hosts: servers
+  become: true
+
+
+  tasks:
+    - name: Install uni package
+      ansible.builtin.dnf:
+        name: "{{ balicek }}"
+        state: present

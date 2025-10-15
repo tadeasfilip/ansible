@@ -1,0 +1,21 @@
+---
+
+
+- hosts: all
+  become: true
+  tasks:
+    - name: vypis info
+      ansible.builtin.debug:
+        msg:
+          - "zobraz distribuci > {{ ansible_distribution }}"
+          - "zobraz verzi distribuce > {{ ansible_distribution_version }}"
+          - "zobraz volnou pamet > {{ ansible_memfree_mb }}"
+          - "zobraz celkovou pamet > {{ ansible_memtotal_mb }}"
+          - "zobraz pocet jader > {{ ansible_processor_cores }}"
+          - "zobraz verzi jadra > {{ ansible_kernel_version }}"
+          - "zobraz uptime > {{ ansible_uptime_seconds }}"
+          - "zobraz celkovou velikost root lv v blocich > {{ ansible_mounts[0].block_total }}"
+          - "zobraz dostupnou velikost root lv v blocich > {{ ansible_mounts[0].block_available }}"
+          - "zobraz celkovou velikost root lv > {{ ansible_mounts[0].size_total }}"
+          - "zobraz dostupnou velikost root lv > {{ ansible_mounts[0].size_available }}"
+    
