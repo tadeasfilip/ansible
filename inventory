@@ -11,7 +11,7 @@ ansible1
 
 [dbservers]
 ansible2
-
+runner1
 
 [fileservers]
 ansible3

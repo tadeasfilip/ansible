@@ -34,7 +34,7 @@ jobs:
 
       # Runs a single command using the runners shell
       - name: Run Ansible
-        run: ansible-playbook install_package.yaml
+        run: chmod 600 ansible.key ; ansible-playbook install_package.yaml
 
       # Runs a set of commands using the runners shell
       # - name: Run deployment
